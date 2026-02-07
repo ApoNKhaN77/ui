@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK-77 Future HUD</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  body{
+    min-height:100dvh;
+    margin:0;
+    font-family: monospace;
+    background:#020617;
+    color:#0ff;
+    overflow:hidden;
+  }
+
+  .hud{
+    background:linear-gradient(180deg,#020617,#020617cc);
+    box-shadow: inset 0 0 20px rgba(0,255,255,.05);
+  }
+
+  .glow{
+    box-shadow: 0 0 12px rgba(0,255,255,.25);
+  }
+
+  .blink{
+    animation:blink 1s infinite;
+  }
+
+  @keyframes blink{
+    0%,50%,100%{opacity:1;}
+    25%,75%{opacity:0;}
+  }
+
+  .radar{
+    border:1px solid #0ff;
+    border-radius:50%;
+    width:120px;
+    height:120px;
+    position:relative;
+    margin:auto;
+  }
+
+  .sweep{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    background:rgba(0,255,255,0.1);
+    animation:rotate 3s linear infinite;
+  }
+
+  @keyframes rotate{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+  }
+
+  #core{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:2px solid #0ff;
+    margin:auto;
+    position:relative;
+    text-align:center;
+    line-height:150px;
+    font-weight:bold;
+    font-size:1.2rem;
+  }
+
+  #waveform{
+    height:40px;
+    margin-top:10px;
+    background:linear-gradient(90deg,#0ff,#0aa,#0ff);
+    animation:wave 1s linear infinite;
+  }
+
+  @keyframes wave{
+    0%{transform:scaleX(0.8);}
+    50%{transform:scaleX(1.2);}
+    100%{transform:scaleX(0.8);}
+  }
+
+  .sidebar{
+    width:220px;
+    background:#011021;
+    border-right:1px solid #0ff;
+    display:flex;
+    flex-direction:column;
+    padding:10px;
+  }
+
+  .sidebar button{
+    background:#022040;
+    border:1px solid #0ff;
+    padding:8px;
+    margin-bottom:5px;
+    cursor:pointer;
+    text-align:left;
+  }
+
+  .command-bar{
+    position:absolute;
+    bottom:0;
+    left:0;
+    right:0;
+    display:flex;
+    padding:10px;
+    gap:5px;
+    background:rgba(0,0,0,0.7);
+  }
+
+  .command-bar textarea{
+    flex:1;
+    background:#011021;
+    color:#0ff;
+    border:1px solid #0ff;
+    padding:5px;
+    resize:none;
+  }
+
+  .command-bar button{
+    background:#022040;
+    color:#0ff;
+    border:1px solid #0ff;
+    padding:0 15px;
+    cursor:pointer;
+  }
+
+</style>
+</head>
+
+<body>
+
+<div class="flex h-full">
+
+  <!-- LEFT HUD -->
+  <div class="sidebar hud">
+    <button>Projects</button>
+    <button>Memory</button>
+    <button>Vision</button>
+    <button>Settings ⚙️</button>
+    <button class="mt-auto glow blink">AK-77 EMERGENCY</button>
+  </div>
+
+  <!-- MAIN HUD -->
+  <div class="flex-1 relative flex flex-col items-center justify-center">
+
+    <!-- Radar -->
+    <div class="radar mb-5">
+      <div class="sweep"></div>
+    </div>
+
+    <!-- Core Circle -->
+    <div id="core">AI CORE</div>
+
+    <!-- Waveform -->
+    <div id="waveform"></div>
+
+  </div>
+</div>
+
+<!-- COMMAND BAR -->
+<div class="command-bar">
+  <textarea placeholder="Type command or use mic..."></textarea>
+  <button>🎙️</button>
+  <button>Send</button>
+</div>
+
+</body>
+</html>
